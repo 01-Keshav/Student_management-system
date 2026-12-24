@@ -1,0 +1,52 @@
+{
+    "101": {
+        "name": "KESHAV SHRIVASTAVA",
+        "marks": {
+            "Data_Structure": 85,
+            "Operating_System": 78,
+            "Information_technology": 90,
+            "Math": 82,
+            "C": 88
+        }
+    },
+    "102": {
+        "name": "PRIYA SHARMA",
+        "marks": {
+            "Data_Structure": 92,
+            "Operating_System": 89,
+            "Information_technology": 95,
+            "Math": 91,
+            "C": 87
+        }
+    },
+    "103": {
+        "name": "ROHIT VERMA",
+        "marks": {
+            "Data_Structure": 78,
+            "Operating_System": 74,
+            "Information_technology": 80,
+            "Math": 69,
+            "C": 76
+        }
+    },
+    "104": {
+        "name": "SOMYA RAJPUT",
+        "marks": {
+            "Data_Structure": 88,
+            "Operating_System": 91,
+            "Information_technology": 84,
+            "Math": 86,
+            "C": 90
+        }
+    },
+    "105": {
+        "name": "PIHU SHRIVASTAVA",
+        "marks": {
+            "Data_Structure": 81,
+            "Operating_System": 79,
+            "Information_technology": 85,
+            "Math": 83,
+            "C": 80
+        }
+    }
+}
