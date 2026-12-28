@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title description">
+  <title id="title">Student Management System</title>
+  <desc id="description">A lavender 3D-inspired banner with a student records dashboard illustration.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbf8ff"/>
+      <stop offset="0.52" stop-color="#e5d7f2"/>
+      <stop offset="1" stop-color="#a98bc5"/>
+    </linearGradient>
+    <linearGradient id="card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f6f0fb"/>
+    </linearGradient>
+    <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#b895d2"/>
+      <stop offset="1" stop-color="#765391"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-30%" width="170%" height="180%">
+      <feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#4b3261" flood-opacity="0.22"/>
+    </filter>
+    <filter id="soft-shadow" x="-30%" y="-30%" width="170%" height="180%">
+      <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#4b3261" flood-opacity="0.16"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="360" rx="28" fill="url(#background)"/>
+  <circle cx="1100" cy="45" r="140" fill="#fff" opacity="0.16"/>
+  <circle cx="630" cy="330" r="180" fill="#fff" opacity="0.2"/>
+  <path d="M0 300 C180 255 310 380 520 320 S850 260 1200 330 V360 H0Z" fill="#fff" opacity="0.18"/>
+
+  <g font-family="Inter, Segoe UI, Arial, sans-serif">
+    <rect x="72" y="58" width="228" height="32" rx="16" fill="#fff" opacity="0.72"/>
+    <text x="91" y="79" fill="#70548a" font-size="13" font-weight="700" letter-spacing="1.7">PYTHON  ·  CLI APPLICATION</text>
+    <text x="68" y="157" fill="#332342" font-size="46" font-weight="750" letter-spacing="-1.8">Student Management</text>
+    <text x="68" y="218" fill="#765391" font-size="54" font-weight="800" letter-spacing="-1.8">System</text>
+    <text x="72" y="264" fill="#574765" font-size="19" font-weight="500">A simple, focused way to manage student records and results.</text>
+  </g>
+
+  <g filter="url(#shadow)" transform="rotate(-5 900 180)">
+    <rect x="700" y="69" width="420" height="238" rx="22" fill="url(#card)"/>
+    <rect x="700" y="69" width="420" height="45" rx="22" fill="#fff"/>
+    <path d="M700 92 Q700 114 722 114 H1098 Q1120 114 1120 92" fill="#fff"/>
+    <circle cx="728" cy="91" r="5" fill="#c4a9d8"/>
+    <circle cx="746" cy="91" r="5" fill="#ddcbe9"/>
+    <circle cx="764" cy="91" r="5" fill="#eee4f5"/>
+    <rect x="795" y="84" width="174" height="13" rx="6.5" fill="#eee7f5"/>
+
+    <rect x="727" y="133" width="165" height="69" rx="13" fill="#f0e8f7"/>
+    <circle cx="756" cy="167" r="17" fill="#c3a6d7"/>
+    <path d="M749 165 a7 7 0 1 1 14 0 a7 7 0 1 1 -14 0 M744 181 q12-13 24 0" fill="#fff"/>
+    <rect x="783" y="151" width="84" height="8" rx="4" fill="#9a7bb3"/>
+    <rect x="783" y="167" width="62" height="7" rx="3.5" fill="#d0bfdc"/>
+    <rect x="783" y="181" width="74" height="6" rx="3" fill="#ded3e7"/>
+
+    <rect x="909" y="133" width="183" height="69" rx="13" fill="#faf7fc"/>
+    <text x="926" y="155" fill="#7c668d" font-size="10" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="700" letter-spacing="1">CLASS AVERAGE</text>
+    <text x="926" y="185" fill="#49335b" font-size="25" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="800">88.4%</text>
+    <path d="M1012 181 l14-11 12 7 18-21 15 8" fill="none" stroke="#a47dc0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <rect x="727" y="216" width="365" height="67" rx="13" fill="#fff" stroke="#eee6f4"/>
+    <text x="746" y="238" fill="#765d89" font-size="10" font-family="Inter, Segoe UI, Arial, sans-serif" font-weight="700" letter-spacing="1">SUBJECT PERFORMANCE</text>
+    <path d="M747 266 H1070" stroke="#eee8f3" stroke-width="1"/>
+    <rect x="754" y="250" width="25" height="16" rx="4" fill="#d9c6e7"/>
+    <rect x="799" y="244" width="25" height="22" rx="4" fill="#c3a6d7"/>
+    <rect x="844" y="238" width="25" height="28" rx="4" fill="#a987c1"/>
+    <rect x="889" y="247" width="25" height="19" rx="4" fill="#d1b9e0"/>
+    <rect x="934" y="232" width="25" height="34" rx="4" fill="#9672b0"/>
+    <rect x="979" y="240" width="25" height="26" rx="4" fill="#b895d2"/>
+    <rect x="1024" y="236" width="25" height="30" rx="4" fill="#805e9d"/>
+  </g>
+
+  <g filter="url(#soft-shadow)">
+    <path d="M1035 250 l48-20 48 20-48 22z" fill="#e8dbf2"/>
+    <path d="M1035 250v50l48 25v-53z" fill="#a987c1"/>
+    <path d="M1083 272v53l48-25v-50z" fill="url(#purple)"/>
+    <path d="M1083 272v53" stroke="#fff" stroke-opacity="0.35" stroke-width="2"/>
+    <path d="M1052 258l31-13 31 13-31 14z" fill="#fff" opacity="0.72"/>
+  </g>
+</svg>
