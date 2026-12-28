@@ -1,0 +1,22 @@
+{
+    "101": {
+        "name": "KESHAV SHRIVASTAVA",
+        "marks": {
+            "Data_Structure": 90,
+            "Operating_System": 93,
+            "Information_Technology": 94,
+            "Math": 87,
+            "C": 78
+        }
+    },
+    "102": {
+        "name": "SOMYA RAJPUT",
+        "marks": {
+            "Data_Structure": 98,
+            "Operating_System": 79,
+            "Information_Technology": 87,
+            "Math": 98,
+            "C": 87
+        }
+    }
+}
