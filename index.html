@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="generator" content="GreedHunterAcademy CodeLab" />
+  <meta name="description" content="Student_management-system built and published on CodeLab by GreedHunterAcademy (Prof. Abhishek Dubey)." />
+  <title>Student_management-system · CodeLab | GreedHunterAcademy</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #0b1020; color: #f8fafc; padding: 24px 16px 48px; }
+    .wrap { max-width: 900px; margin: 0 auto; display: grid; gap: 16px; }
+    .hero { padding: 20px; border-radius: 16px; border: 1px solid #26314f; background: #131b31; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: #a78bfa; text-transform: uppercase; }
+    h1 { margin: 4px 0 4px; font-size: 1.5rem; }
+    .sub { margin: 0; font-size: 0.88rem; color: #94a3b8; }
+    .gh-link { padding: 9px 14px; border-radius: 10px; background: #7c3aed; color: #fff; text-decoration: none; font-weight: 700; font-size: 0.84rem; }
+    .page-links { display: flex; flex-wrap: wrap; gap: 8px; }
+    .page-pill { padding: 7px 12px; border-radius: 999px; border: 1px solid #334155; background: #162038; color: #38bdf8; text-decoration: none; font-size: 0.8rem; font-weight: 700; }
+    .file-card { border-radius: 14px; border: 1px solid #26314f; background: #11182c; overflow: hidden; }
+    .file-head { display: flex; justify-content: space-between; align-items: center; padding: 10px 14px; background: #18223d; border-bottom: 1px solid #26314f; }
+    .file-meta { display: flex; align-items: center; gap: 8px; font-size: 0.86rem; }
+    .ext { padding: 2px 7px; border-radius: 5px; background: rgba(56, 189, 248, 0.16); color: #38bdf8; font-size: 0.7rem; font-weight: 800; }
+    .copy-btn { border: 1px solid #334155; background: #0f172a; color: #e2e8f0; border-radius: 7px; padding: 4px 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+    pre { margin: 0; padding: 14px; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.83rem; line-height: 1.55; color: #e2e8f0; }
+    footer { text-align: center; font-size: 0.78rem; color: #94a3b8; margin-top: 8px; }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <div>
+        <span class="kicker">CodeLab · GreedHunterAcademy Published Project</span>
+        <h1>Student_management-system</h1>
+        <p class="sub">CodeLab Author: @01-Keshav · Repository: 01-Keshav/Student_management-system</p>
+      </div>
+      <a class="gh-link" href="https://github.com/01-Keshav/Student_management-system" target="_blank" rel="noopener noreferrer">View Source on GitHub →</a>
+    </header>
+    
+    
+      <section class="file-card">
+        <div class="file-head">
+          <div class="file-meta"><span class="ext">MD</span><strong>README.md</strong></div>
+          <button type="button" class="copy-btn" onclick="copyCode(0)">Copy</button>
+        </div>
+        <pre><code id="code-0">&lt;div align=&quot;center&quot;&gt;
+  &lt;img src=&quot;assets/student-management-banner.svg&quot; alt=&quot;Lavender 3D Student Management System banner&quot; width=&quot;100%&quot;&gt;
+  &lt;p&gt;&lt;strong&gt;A lightweight Python CLI for student records, marks, and grades.&lt;/strong&gt;&lt;/p&gt;
+  &lt;p&gt;
+    &lt;img src=&quot;https://img.shields.io/badge/Python-3.8%2B-80639A?style=for-the-badge&amp;logo=python&amp;logoColor=white&quot; alt=&quot;Python 3.8 or newer&quot;&gt;
+    &lt;img src=&quot;https://img.shields.io/badge/Dependencies-Standard%20Library-9B7BB5?style=for-the-badge&quot; alt=&quot;Standard library only&quot;&gt;
+    &lt;img src=&quot;https://img.shields.io/badge/Storage-JSON-B69ACB?style=for-the-badge&quot; alt=&quot;JSON storage&quot;&gt;
+  &lt;/p&gt;
+&lt;/div&gt;
+
+---
+
+## Overview
+
+The **Student Management System** is an interactive terminal application backed by a local `student.json` file. It looks up students by name and roll number, calculates results, displays records in a formatted table, and adds student records. It uses only the Python standard library.
+
+## Features
+
+- Search for a student using an exact roll number and a case-insensitive name match.
+- Calculate total marks, subject average, percentage, and letter grade.
+- View student marks in fixed-width terminal tables.
+- Add a student record to the local JSON dataset.
+- Run the result calculator independently with `python calculation.py`.
+- Use the application without third-party packages.
+
+## Project Structure
+
+```text
+Student_management-system/
+├── assets/
+│   └── student-management-banner.svg  # Lavender 3D-style README banner
+├── main.py                             # CLI entry point and menu
+├── Student_info.py                    # Student lookup and table display
+├── calculation.py                     # Result and grade calculations
+├── upload_data.py                     # Add student records
+├── student.json                       # Local student dataset
+├── requirements.txt                   # Notes that no external packages are needed
+└── README.md
+```
+
+## Requirements and Setup
+
+### Requirements
+
+- Python 3.8 or newer
+- No third-party packages
+
+### Create a virtual environment (optional)
+
+Run commands from the project root because the application reads `student.json` relative to the current working directory.
+
+**Windows PowerShell**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+**macOS / Linux**
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+## Usage
+
+Start the interactive application from the project root:
+
+```console
+python main.py
+```
+
+To calculate a result without opening the menu:
+
+```console
+python calculation.py
+```
+
+### Menu
+
+| Option | Label | Action | Underlying Function |
+| :--- | :--- | :--- | :--- |
+| `1` | Search Student Profile | Prompts for a name and roll number, then shows the student&#39;s marks | `Student_info.student_info()` |
+| `2` | Calculate Result &amp; Grade | Prints the student&#39;s total, average, percentage, and grade | `calculation.calculate_results()` |
+| `3` | View All Students | Displays all records in a formatted table | `Student_info.display_student_table()` |
+| `4` | Add Student | Prompts for a roll number, name, and five subject marks | `upload_data.update_data()` |
+| `5` | Exit | Ends the application | `main.main()` |
+
+Options 1, 2, and 4 end the current run after completing the action. Option 3 and invalid menu choices return to the menu.
+
+### Results and Grading
+
+`calculation.calculate_results()` prints a summary and returns a dictionary containing `total`, `average`, `percentage`, and `grade`.
+
+- **Total** is the sum of the recorded marks.
+- **Average** is the total divided by the number of subjects (or `0` if there are no marks).
+- **Percentage** is calculated against a fixed maximum of 500 points.
+
+`calculation.get_grade(percentage)` applies these thresholds:
+
+| Percentage Range | Grade |
+| :--- | :--- |
+| `&gt;= 90%` | `A+` |
+| `&gt;= 80%` and `&lt; 90%` | `A` |
+| `&gt;= 70%` and `&lt; 80%` | `B` |
+| `&gt;= 60%` and `&lt; 70%` | `C` |
+| `&lt; 60%` | `Fail` |
+
+### Sample Terminal Session
+
+```text
+========================================
+     STUDENT MANAGEMENT SYSTEM
+========================================
+1. Search Student Profile
+2. Calculate Student Result &amp; Grade
+3. View All Students Table
+4. Create new user
+5. Exit
+========================================
+Enter your choice (1-5): 1
+Enter your name: KESHAV SHRIVASTAVA
+Enter your RollNo: 101
+
+--- Student Result Summary ---
+Name       : KESHAV SHRIVASTAVA
+Total      : 442 / 500
+Average    : 88.40
+Percentage : 88.40%
+Grade      : A
+```
+
+## Student Data
+
+Records are stored in `student.json` as a JSON object keyed by roll number. Keep the file valid JSON. Each record contains a name and marks for five subjects:
+
+```json
+{
+    &quot;101&quot;: {
+        &quot;name&quot;: &quot;KESHAV SHRIVASTAVA&quot;,
+        &quot;marks&quot;: {
+            &quot;Data_Structure&quot;: 90,
+            &quot;Operating_System&quot;: 93,
+            &quot;Information_Technology&quot;: 94,
+            &quot;Math&quot;: 87,
+            &quot;C&quot;: 78
+        }
+    }
+}
+```
+
+| Field | Type | Description |
+| :--- | :--- | :--- |
+| `&lt;roll_no&gt;` (top-level key) | `string` | Unique student roll number used for exact lookup |
+| `name` | `string` | Student&#39;s full name, stored in uppercase and matched case-insensitively |
+| `marks` | `object` | Mapping of subject names to numeric scores |
+| `marks.Data_Structure` | `number` | Score in Data Structures |
+| `marks.Operating_System` | `number` | Score in Operating Systems |
+| `marks.Information_Technology` | `number` | Score in Information Technology (displayed under the `IT` column header) |
+| `marks.Math` | `number` | Score in Mathematics |
+| `marks.C` | `number` | Score in C Programming |
+
+## Architecture
+
+The application is written in Python and uses the standard-library `json` module for persistence.
+
+| Module | Responsibility |
+| :--- | :--- |
+| `main.py` | Displays the menu and dispatches actions |
+| `Student_info.py` | Loads student records, searches by name and roll number, and prints the cohort table |
+| `calculation.py` | Calculates total, average, percentage, and grade |
+| `upload_data.py` | Adds or replaces a record in `student.json` |
+
+## Error Handling Notes
+
+- Student lookup reports a missing or malformed `student.json` file and returns without a result.
+- An unmatched student name and roll number cancels the lookup.
+- The full-table view handles a missing file; malformed JSON is not currently handled by that view.
+- Adding a student expects an existing, valid JSON file and integer marks.
+
+## Author
+
+**Keshav Shrivastava**
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-80639A?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white)](https://www.linkedin.com/in/keshav0shrivastava)
+[![Instagram](https://img.shields.io/badge/Instagram-Follow-9B7BB5?style=for-the-badge&amp;logo=instagram&amp;logoColor=white)](https://www.instagram.com/__kesxhav__?dmpr=bWUxZTdmbDQ5dHdx)
+[![Email](https://img.shields.io/badge/Email-Contact-B69ACB?style=for-the-badge&amp;logo=gmail&amp;logoColor=white)](mailto:dev0.1pentst@gmail.com)
+</code></pre>
+      </section>
+
+      <section class="file-card">
+        <div class="file-head">
+          <div class="file-meta"><span class="ext">PY</span><strong>Student_info.py</strong></div>
+          <button type="button" class="copy-btn" onclick="copyCode(1)">Copy</button>
+        </div>
+        <pre><code id="code-1">import json
+
+
+def student_info():
+    try:
+        with open(&quot;student.json&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+            data = json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        print(&quot;Unable to read student.json.&quot;)
+        return None
+
+    try:
+        student_name = input(&quot;Enter your name: &quot;).strip().upper()
+        student_roll = input(&quot;Enter your RollNo: &quot;).strip()
+    except (EOFError, KeyboardInterrupt):
+        print(&quot;\nInput cancelled.&quot;)
+        return None
+
+    if student_roll in data and data[student_roll][&quot;name&quot;] == student_name:
+        return data[student_roll]
+
+    print(&quot;Student not found.&quot;)
+    return None
+
+
+def display_student_table():
+    try:
+        with open(&quot;student.json&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as f:
+            data = json.load(f)
+    except FileNotFoundError:
+        print(&quot;student.json file not found!&quot;)
+        return
+
+    print(&quot;\n&quot; + &quot;=&quot; * 90)
+    print(
+        f&quot;{&#39;Roll No&#39;:&lt;10} {&#39;Name&#39;:&lt;25} {&#39;Data_Structure&#39;:&lt;16} {&#39;Operating_System&#39;:&lt;18} {&#39;IT&#39;:&lt;8} {&#39;Math&#39;:&lt;8} {&#39;C&#39;:&lt;8}&quot;
+    )
+    print(&quot;=&quot; * 90)
+
+    for roll_no, student in data.items():
+        marks = student[&quot;marks&quot;]
+        print(
+            f&quot;{roll_no:&lt;10} {student[&#39;name&#39;]:&lt;25} &quot;
+            f&quot;{marks[&#39;Data_Structure&#39;]:&lt;16} {marks[&#39;Operating_System&#39;]:&lt;18} &quot;
+            f&quot;{marks[&#39;Information_Technology&#39;]:&lt;8} {marks[&#39;Math&#39;]:&lt;8} {marks[&#39;C&#39;]:&lt;8}&quot;
+        )
+
+    print(&quot;=&quot; * 90)
+
+
+if __name__ == &quot;__main__&quot;:
+    student_info()
+    display_student_table()
+</code></pre>
+      </section>
+
+      <section class="file-card">
+        <div class="file-head">
+          <div class="file-meta"><span class="ext">PY</span><strong>calculation.py</strong></div>
+          <button type="button" class="copy-btn" onclick="copyCode(2)">Copy</button>
+        </div>
+        <pre><code id="code-2">from typing import Dict, Optional, Union
+
+from Student_info import student_info
+
+
+def get_grade(percentage: float) -&gt; str:
+    if percentage &gt;= 90:
+        return &quot;A+&quot;
+    if percentage &gt;= 80:
+        return &quot;A&quot;
+    if percentage &gt;= 70:
+        return &quot;B&quot;
+    if percentage &gt;= 60:
+        return &quot;C&quot;
+    return &quot;Fail&quot;
+
+
+def calculate_results() -&gt; Optional[Dict[str, Union[int, float, str]]]:
+    student = student_info()
+    if student is None:
+        print(&quot;Calculation cancelled because no valid student was loaded.&quot;)
+        return None
+
+    marks = student[&quot;marks&quot;]
+    total = sum(marks.values())
+    average = total / len(marks) if marks else 0
+    percentage = total / 500 * 100
+    grade = get_grade(percentage)
+
+    print(&quot;\n--- Student Result Summary ---&quot;)
+    print(f&quot;Name       : {student[&#39;name&#39;]}&quot;)
+    print(f&quot;Total      : {total} / 500&quot;)
+    print(f&quot;Average    : {average:.2f}&quot;)
+    print(f&quot;Percentage : {percentage:.2f}%&quot;)
+    print(f&quot;Grade      : {grade}&quot;)
+
+    return {
+        &quot;total&quot;: total,
+        &quot;average&quot;: average,
+        &quot;percentage&quot;: percentage,
+        &quot;grade&quot;: grade,
+    }
+
+
+if __name__ == &quot;__main__&quot;:
+    calculate_results()
+</code></pre>
+      </section>
+
+      <section class="file-card">
+        <div class="file-head">
+          <div class="file-meta"><span class="ext">PY</span><strong>main.py</strong></div>
+          <button type="button" class="copy-btn" onclick="copyCode(3)">Copy</button>
+        </div>
+        <pre><code id="code-3">from Student_info import student_info, display_student_table
+from calculation import calculate_results
+from upload_data import update_data
+
+
+def show_menu():
+    print(&quot;\n&quot; + &quot;=&quot; * 40)
+    print(&quot;     STUDENT MANAGEMENT SYSTEM&quot;)
+    print(&quot;=&quot; * 40)
+    print(&quot;1. Search Student Profile&quot;)
+    print(&quot;2. Calculate Student Result &amp; Grade&quot;)
+    print(&quot;3. View All Students Table&quot;)
+    print(&quot;4. Create new user&quot;)
+    print(&quot;5. Exit&quot;)
+    print(&quot;=&quot; * 40)
+
+
+def main():
+    while True:
+        show_menu()
+        try:
+            choice = input(&quot;Enter your choice (1-5): &quot;).strip()
+        except (EOFError, KeyboardInterrupt):
+            print(&quot;\nExiting Student Management System. Goodbye!&quot;)
+            break
+
+        if choice == &quot;1&quot;:
+            if student := student_info():
+                marks = student[&quot;marks&quot;]
+                print(&quot;\n&quot; + &quot;=&quot; * 90)
+                print(
+                    f&quot;{&#39;Name&#39;:&lt;25} {&#39;Data_Structure&#39;:&lt;16} {&#39;Operating_System&#39;:&lt;18} &quot;
+                    f&quot;{&#39;IT&#39;:&lt;8} {&#39;Math&#39;:&lt;8} {&#39;C&#39;:&lt;8}&quot;
+                )
+                print(&quot;=&quot; * 90)
+                print(
+                    f&quot;{student[&#39;name&#39;]:&lt;25} {marks[&#39;Data_Structure&#39;]:&lt;16} &quot;
+                    f&quot;{marks[&#39;Operating_System&#39;]:&lt;18} {marks[&#39;Information_Technology&#39;]:&lt;8} &quot;
+                    f&quot;{marks[&#39;Math&#39;]:&lt;8} {marks[&#39;C&#39;]:&lt;8}&quot;
+                )
+                print(&quot;=&quot; * 90)
+                break
+        elif choice == &quot;2&quot;:
+            calculate_results()
+            break
+        elif choice == &quot;3&quot;:
+            display_student_table()
+        elif choice == &quot;4&quot;:
+            update_data()
+            print(&quot;New user was created successfully welcome&quot;)
+            break
+        elif choice == &quot;5&quot;:
+            print(&quot;Exiting Student Management System. Goodbye!&quot;)
+            break
+        else:
+            print(&quot;Invalid choice! Please enter a number between 1 and 5.&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    main()
+</code></pre>
+      </section>
+
+      <section class="file-card">
+        <div class="file-head">
+          <div class="file-meta"><span class="ext">TXT</span><strong>requirements.txt</strong></div>
+          <button type="button" class="copy-btn" onclick="copyCode(4)">Copy</button>
+        </div>
+        <pre><code id="code-4"></code></pre>
+      </section>
+
+      <section class="file-card">
+        <div class="file-head">
+          <div class="file-meta"><span class="ext">JSON</span><strong>student.json</strong></div>
+          <button type="button" class="copy-btn" onclick="copyCode(5)">Copy</button>
+        </div>
+        <pre><code id="code-5">{
+    &quot;101&quot;: {
+        &quot;name&quot;: &quot;KESHAV SHRIVASTAVA&quot;,
+        &quot;marks&quot;: {
+            &quot;Data_Structure&quot;: 90,
+            &quot;Operating_System&quot;: 93,
+            &quot;Information_Technology&quot;: 94,
+            &quot;Math&quot;: 87,
+            &quot;C&quot;: 78
+        }
+    },
+    &quot;102&quot;: {
+        &quot;name&quot;: &quot;SOMYA RAJPUT&quot;,
+        &quot;marks&quot;: {
+            &quot;Data_Structure&quot;: 98,
+            &quot;Operating_System&quot;: 79,
+            &quot;Information_Technology&quot;: 87,
+            &quot;Math&quot;: 98,
+            &quot;C&quot;: 87
+        }
+    }
+}</code></pre>
+      </section>
+
+      <section class="file-card">
+        <div class="file-head">
+          <div class="file-meta"><span class="ext">PY</span><strong>tempCodeRunnerFile.py</strong></div>
+          <button type="button" class="copy-btn" onclick="copyCode(6)">Copy</button>
+        </div>
+        <pre><code id="code-6">&quot;4&quot;</code></pre>
+      </section>
+
+      <section class="file-card">
+        <div class="file-head">
+          <div class="file-meta"><span class="ext">PY</span><strong>upload_data.py</strong></div>
+          <button type="button" class="copy-btn" onclick="copyCode(7)">Copy</button>
+        </div>
+        <pre><code id="code-7">import json
+
+
+def update_data():
+    rollno = input(&quot;Enter student RollNo: &quot;).strip()
+    name = input(&quot;Enter student name: &quot;).upper()
+
+    subject = [
+        &quot;Data_Structure&quot;,
+        &quot;Operating_System&quot;,
+        &quot;Information_Technology&quot;,
+        &quot;Math&quot;,
+        &quot;C&quot;,
+    ]
+    marks = {}
+    for sub in subject:
+        score = int(input(f&quot;Enter marks for {sub}:&quot;))
+        marks[sub] = score
+
+    with open(&quot;student.json&quot;, &quot;r&quot;, encoding=&quot;utf-8&quot;) as data_file:
+        data = json.load(data_file)
+
+    data[rollno] = {&quot;name&quot;: name, &quot;marks&quot;: marks}
+    with open(&quot;student.json&quot;, &quot;w&quot;, encoding=&quot;utf-8&quot;) as data_file:
+        json.dump(data, data_file, indent=4)
+
+
+if __name__ == &quot;__main__&quot;:
+    update_data()
+</code></pre>
+      </section>
+    <footer>Built &amp; Deployed on CodeLab · GreedHunterAcademy · Prof. Abhishek Dubey</footer>
+  </main>
+  <script>
+    function copyCode(idx) {
+      var el = document.getElementById('code-' + idx);
+      if (!el || !navigator.clipboard) return;
+      navigator.clipboard.writeText(el.innerText);
+    }
+  </script>
+</body>
+</html>
