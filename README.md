@@ -185,3 +185,4 @@ The application is written in Python and uses the standard-library `json` module
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Connect-80639A?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/keshav0shrivastava)
 [![Instagram](https://img.shields.io/badge/Instagram-Follow-9B7BB5?style=for-the-badge&logo=instagram&logoColor=white)](https://www.instagram.com/__kesxhav__?dmpr=bWUxZTdmbDQ5dHdx)
+[![Email](https://img.shields.io/badge/Email-Contact-B69ACB?style=for-the-badge&logo=gmail&logoColor=white)](mailto:dev0.1pentst@gmail.com)
